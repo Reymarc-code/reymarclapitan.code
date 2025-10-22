@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameBoy Color</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Poppins', sans-serif;
+    }
+    .product-image {
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .color-option {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 10px;
+      border: 2px solid #ddd;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .color-option:hover {
+      transform: scale(1.1);
+    }
+    .specs-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #eee;
+    }
+    footer {
+      background-color: #212529;
+      color: #fff;
+      padding: 40px 0;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Reymarc's Retro Gaming Vault</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Product Section -->
+  <div class="container my-5">
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center">
+        <!-- Bootstrap Carousel -->
+        <div id="gameboyCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="gameboy-color-purple.jpg" class="d-block w-100 product-image" alt="Game Boy Color Purple">
+            </div>
+            <div class="carousel-item">
+              <img src="gameboy-color-yellow.jpg" class="d-block w-100 product-image" alt="Game Boy Color Yellow">
+            </div>
+          </div>
+          <!-- Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#gameboyCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#gameboyCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+          <!-- Indicators -->
+          <div class="carousel-indicators mt-3">
+            <button type="button" data-bs-target="#gameboyCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Purple"></button>
+            <button type="button" data-bs-target="#gameboyCarousel" data-bs-slide-to="1" aria-label="Yellow"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <h1 class="fw-bold">Nintendo Game Boy Color</h1>
+        <p class="text-muted mb-3">Experience the nostalgia of classic gaming with the legendary handheld console that defined a generation.</p>
+        <p class="text-muted mb-3">Game Boy Color is part of the range of portable powerhouses that revolutionised the way the world plays games. Over thirteen years, Game Boy has become the planet's most loved handheld with over 100 million units sold. Game Boy Color brings a ravishing rainbow of over 32,000 possible colours to the bright 44 x 39mm screen, along with twice the processing power of its monochrome sibling.</p>
+        <h4 class="text-primary">₱599.99</h4>
+        <p><strong>Availability:</strong> In Stock</p>
+
+        <!-- Color Options -->
+        <p><strong>Available Colors:</strong></p>
+        <div>
+          <span class="color-option" style="background-color: purple;" data-slide="0"></span>
+          <span class="color-option" style="background-color: yellow;" data-slide="1"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Specifications Section -->
+  <div class="container my-5">
+    <h2 class="fw-bold mb-4 text-center">Specifications</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <table class="table specs-table">
+          <tbody>
+            <tr><td><strong>Manufacturer</strong></td><td>Nintendo</td></tr>
+            <tr><td><strong>Release Date</strong></td><td>October 1998</td></tr>
+            <tr><td><strong>Display</strong></td><td>2.3-inch reflective color LCD</td></tr>
+            <tr><td><strong>Resolution</strong></td><td>160x144 pixels</td></tr>
+            <tr><td><strong>Power</strong></td><td>2 AA Batteries</td></tr>
+            <tr><td><strong>Battery Life</strong></td><td>10 Hours</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center">
+    <p class="mb-0">&copy; 2025 Reymarc's Retro Gaming Vault. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Connect color buttons to carousel slides
+    const colorOptions = document.querySelectorAll('.color-option');
+    const gameboyCarousel = document.querySelector('#gameboyCarousel');
+    const carousel = new bootstrap.Carousel(gameboyCarousel);
+
+    colorOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        const slideTo = option.getAttribute('data-slide');
+        carousel.to(slideTo);
+      });
+    });
+  </script>
+</body>
+</html>
